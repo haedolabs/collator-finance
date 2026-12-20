@@ -2,7 +2,7 @@
 
 ## 1.0.0: an add-on of its own
 
-- The financial packages, the statement formats, and the commands that read them moved out of Collator into this add-on, for Collator 0.41.0 and later. The commands, the records in a workspace's log, and every package's version are unchanged.
+- The financial packages, the statement formats, and the commands that read them moved out of Collator into this add-on, for Collator 0.42.0 and later. The commands, the records in a workspace's log, and every package's version are unchanged.
 - A package that gives a series more to say, such as one for a field of law, is an add-on that builds on this one.
 
 Before 1.0.0 it was part of Collator. The versions below are Collator's.

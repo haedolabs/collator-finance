@@ -6,7 +6,7 @@ It organizes records. It gives no financial, tax, or legal advice.
 
 ## Add it
 
-Needs Collator 0.41.0 or later.
+Needs Collator 0.42.0 or later.
 
 ```sh
 git clone https://github.com/haedolabs/collator-finance

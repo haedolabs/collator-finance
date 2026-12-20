@@ -4,7 +4,7 @@
   "name": "Collator Finance",
   "version": "1.0.0",
   "description": "Read statements and exports against their originals, keep a ledger in statement order, match transfers and checks, and report balances and cash flow.",
-  "collator": "0.41.0",
+  "collator": "0.42.0",
   "module": "collator_finance",
   "commands": {
     "activity-report": "arrange register, ledger, and daily results into activity sections with one evidence list",
