@@ -1,5 +1,5 @@
 {
-  "$schema": "../../collator/assets/package.schema.json",
+  "$schema": "https://raw.githubusercontent.com/haedolabs/collator/main/collator/assets/package.schema.json",
   "schema_version": 2,
   "id": "forbright-statements",
   "version": "1.1.0",
