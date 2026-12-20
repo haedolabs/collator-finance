@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Run this add-on's tests on both Pythons that Collator supports, with the Collator checkout beside it (or COLLATOR_ROOT)."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ENGINE = Path(os.environ.get("COLLATOR_ROOT") or ROOT.parent / "collator").resolve()
+
+
+def main():
+    if not (ENGINE / "collator" / "addons.py").is_file():
+        sys.exit(f"No Collator with add-ons in {ENGINE}. Put its checkout beside this one, or set COLLATOR_ROOT.")
+    # One heavy run at a time on this computer, where the local-models hub is installed: its queue gives the turn.
+    if shutil.which("localmodels") and not os.environ.get("HEAVY_HELD") and os.environ.get("HEAVY") != "off":
+        name = "Collator Finance's bin/test"
+        os.execvp("localmodels", ["localmodels", "heavy", "run", "--name", name, "--", sys.executable, *sys.argv])
+    sys.path.insert(0, str(ENGINE))
+    from collator.workspace import cache_root
+
+    oldest = os.environ.get("COLLATOR_TEST_PY39") or shutil.which("python3.9") or "/usr/bin/python3"
+    failed = False
+    for python in dict.fromkeys((sys.executable, oldest)):
+        with tempfile.TemporaryDirectory(prefix="collator-finance-tests-") as tmp:
+            env = {**os.environ, "COLLATOR_CACHE_DIR": f"{tmp}/cache", "COLLATOR_CONFIG_DIR": f"{tmp}/config",
+                   "COLLATOR_HELPER_DIR": os.environ.get("COLLATOR_HELPER_DIR") or str(cache_root() / "bin"),
+                   "PYTHONPATH": os.pathsep.join(map(str, (ENGINE, ROOT, ROOT / "tests", ENGINE / "tests")))}
+            print(subprocess.check_output([python, "--version"], text=True).strip(), flush=True)
+            failed |= bool(subprocess.run([python, "-B", "-m", "unittest", "discover", "-s", "tests", *sys.argv[1:]], cwd=ROOT, env=env).returncode)
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
