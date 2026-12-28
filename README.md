@@ -4,6 +4,11 @@ An add-on for [Collator](https://github.com/haedolabs/collator), by [Haedo Labsâ
 
 It organizes records. It gives no financial, tax, or legal advice.
 
+<a href="docs/shots/records.webp"><img src="docs/shots/records.webp" width="49%" alt="Collator's page: every entry of a statement export, each tied to the file it came from"></a>
+<a href="docs/shots/report.webp"><img src="docs/shots/report.webp" width="49%" alt="A terminal: a statement export taken in, and its months totaled"></a>
+
+Example data, in version 1.0.0.
+
 ## Add it
 
 Needs Collator 0.42.0 or later.
